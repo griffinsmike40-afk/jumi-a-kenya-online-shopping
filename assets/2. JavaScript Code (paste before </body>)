@@ -1,0 +1,41 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const container = document.getElementById("gateItemsContainer");
+    const gateCount = document.getElementById("gateCount");
+
+    const names = [
+        "Smartphone", "Wireless Earbuds", "Smart TV", "Sneakers",
+        "Handbag", "Blender", "Rice Cooker", "Power Bank",
+        "Gaming Mouse", "Keyboard", "Wrist Watch", "Hair Dryer",
+        "Electric Kettle", "Office Chair", "Desk Lamp", "Bluetooth Speaker"
+    ];
+
+    let html = "";
+    for (let i = 1; i <= 500; i++) {
+        const gate = "JK-" + String(i).padStart(3, "0");
+        const itemName = names[(i - 1) % names.length];
+        const price = (800 + ((i * 137) % 42000)).toLocaleString();
+        const discount = "-" + (10 + (i % 45)) + "%";
+        const imageUrl = `https://placehold.co/300x220/f68b1e/ffffff?text=Gate+${gate}`;
+
+        html += `
+            <div class="col-lg-2 col-md-3 col-6 mb-3">
+                <a href="#">
+                    <div class="card position-relative">
+                        <span class="badge badge-dark position-absolute" style="top:6px;left:6px;">Gate ${gate}</span>
+                        <span class="badge badge-warning position-absolute" style="top:6px;right:6px;">${discount}</span>
+                        <img src="${imageUrl}" class="img-fluid card-img-top" alt="${gate}">
+                        <div class="card-body">
+                            <h6 class="card-title" style="font-size:12px;">${itemName} ${gate}</h6>
+                            <h5 class="price" style="font-size:13px;">KSh ${price}</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        `;
+    }
+
+    if (container) container.innerHTML = html;
+    if (gateCount) gateCount.textContent = "500 Items Loaded";
+});
+</script>
